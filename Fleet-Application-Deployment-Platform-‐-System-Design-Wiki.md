@@ -189,11 +189,9 @@ sequenceDiagram
 - Wave 4: 100%
 - Stop/rollback on health gate failure
 
-## Interview Summary (30-60 seconds)
-"I would choose a pull-based GitOps fleet model. The management cluster records intent and writes desired state to Git, while each workload cluster reconciles locally via Flux. This scales better than centralized push, reduces control-plane bottlenecks, improves resilience, and gives auditability. I’d add progressive rollout waves with health gates and rollback for safe deployment across multi-cloud and on-prem fleets."
+## Summary
+I would choose a pull-based GitOps fleet model. The management cluster records intent and writes desired state to Git, while each workload cluster reconciles locally via Flux. This scales better than centralized push, reduces control-plane bottlenecks, improves resilience, and gives auditability. I’d add progressive rollout waves with health gates and rollback for safe deployment across multi-cloud and on-prem fleets.
 
 ## Reference
 - ADR format inspiration: [ADR Templates](https://adr.github.io/adr-templates/)
-- Design diagram links:
-  - [Fleet Design - Version 1](https://mermaid.ai/app/projects/0acdaa6a-b219-48ae-a368-945f37358e51/diagrams/0bf4713a-8041-432f-aff7-490bf1eb78c1/version/v0.1/edit)
-  - [Fleet Design - Version 2](https://mermaid.ai/app/projects/0acdaa6a-b219-48ae-a368-945f37358e51/diagrams/c2dc3150-f341-4519-9d9e-62918aa6d64c/version/v0.1/edit)
+
