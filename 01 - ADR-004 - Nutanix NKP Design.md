@@ -232,21 +232,6 @@ flowchart TB
 - **Bootstrap Step**: installs Kubernetes components (for example, kubeadm/cloud-init flow).
 - **Cluster Ready + Status Update**: marks cluster conditions and readiness back on management CRDs.
 
-## Architecture Review Thread (Round 2)
-
-### Review Checks
-
-- Verified arrows represent valid control flow only (no provider-to-provider or cluster-to-cluster dependency arrows).
-- Confirmed CRD-to-controller-to-provider API flow is explicit for all four providers.
-- Marked `MachineHealthCheck` linkage as optional to match real deployment patterns.
-- Confirmed telemetry direction is from workload clusters to observability stack.
-- Kept terminology consistent with CAPI lifecycle constructs and provider-controller model.
-
-### Corrections Applied
-
-- Converted `Cluster -> MachineHealthCheck` from mandatory solid arrow to optional dashed arrow.
-- Added service-level descriptions under both diagrams so each component role is explicit.
-- Retained consistent visual style (`flowchart TB`, class colors, and grouped subgraphs) with the rest of ADR-004.
 
 ## Design Notes
 
