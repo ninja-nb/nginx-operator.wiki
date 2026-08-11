@@ -13,6 +13,7 @@ flowchart TB
   User["Platform Engineer"]
 
   subgraph MGMT["Management Cluster (NKP)"]
+    direction TB
     UI["UI / API"]
     Auth["Auth (OIDC/LDAP/RBAC/SSO)"]
     Fleet["Fleet / Workspaces"]
@@ -24,6 +25,7 @@ flowchart TB
   end
 
   subgraph INFRA["Infrastructure Providers"]
+    direction TB
     CAPX["CAPX (Nutanix)"]
     CAPA["CAPA (AWS)"]
     CAPG["CAPG (GCP)"]
@@ -32,6 +34,7 @@ flowchart TB
   end
 
   subgraph WK["Workload Clusters Fleet"]
+    direction TB
     W1["Nutanix Cluster"]
     W2["AWS Cluster"]
     W3["GCP Cluster"]
@@ -43,11 +46,22 @@ flowchart TB
   UI --> Fleet
   Fleet --> LCM
   LCM --> CAPI
+  CAPI --> GitOps
+  CAPI --> Policy
+  CAPI --> Obs
+
   CAPI --> CAPX
   CAPI --> CAPA
   CAPI --> CAPG
   CAPI --> CAPZ
   CAPX --> Prism
+  CAPX --> CAPA
+  CAPA --> CAPG
+  CAPG --> CAPZ
+
+  W1 --> W2
+  W2 --> W3
+  W3 --> W4
 
   GitOps --> W1
   GitOps --> W2
