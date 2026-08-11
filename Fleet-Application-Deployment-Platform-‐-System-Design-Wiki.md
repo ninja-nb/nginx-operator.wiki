@@ -23,7 +23,7 @@ We have one management cluster and many workload clusters, and we need scale, sa
 
 ### Key SLIs
 - **Deployment success rate**: percentage of targeted clusters reaching healthy state.
-- **Deployment propagation latency**: time from Git commit to healthy state per cluster.
+- **Deployment propagation latency**: time from deployment trigger to healthy state per cluster.
 - **Orchestrator API availability**: successful request rate for release operations.
 - **Rollback effectiveness**: percentage of failed waves recovered within target time.
 
@@ -40,13 +40,13 @@ We have one management cluster and many workload clusters, and we need scale, sa
 ## Disaster Recovery Targets (RTO/RPO)
 - **RTO (Recovery Time Objective):** restore management-plane deployment capability within **60 minutes**.
 - **RPO (Recovery Point Objective):** lose no more than **5 minutes** of control-plane state changes.
-- Desired state in Git remains the source of truth; management services can be reconstructed from Git + backup metadata.
+- Deployment state in DB/queue remains recoverable from replicated storage + backups.
 
 ## Decision (Selected High-Level Design)
 Use a **GitOps pull model**:
 
-- Management plane (UI/API + orchestrator) writes desired state to Git.
-- Each workload cluster runs a GitOps agent (for example Flux) to pull and reconcile locally.
+- Management plane (UI/API + orchestrator) creates and publishes desired state.
+- Each workload cluster runs a controller/agent (for example Flux) that pulls and reconciles locally.
 - Rollout uses canary/waves with health gates, pause, and rollback.
 - Status is aggregated back to management for fleet visibility.
 
@@ -181,6 +181,119 @@ sequenceDiagram
     F->>K: Reconcile manifests
 ```
 
+## Pull Model - Detailed Diagram
+
+```mermaid
+flowchart TB
+    U["User / Admin"]
+
+    subgraph EDGE["Access Layer"]
+        UI["Web UI"]
+        API["API Gateway"]
+        AUTH["Authentication / RBAC"]
+    end
+
+    U["👤 User / Admin"]
+
+    subgraph EDGE["Access Layer"]
+        UI["Web UI"]
+        API["API Gateway"]
+        AUTH["Authentication / RBAC"]
+    end
+
+    subgraph MGMT["Central Management Plane"]
+        APP["Application Service"]
+        FLEET["Fleet Manager"]
+        REG["Cluster Registry"]
+        POLICY["Policy Engine"]
+        DESIRED["Desired State Manager"]
+        STATUS["Status / Health Service"]
+        AUDIT["Audit Service"]
+    end
+
+    subgraph DATA["Management Data"]
+        DB[("Metadata DB")]
+        CACHE[("Cluster Status Cache")]
+        EVENTS[("Status / Event Stream")]
+    end
+
+    GIT["Git / Desired State Repository"]
+
+    subgraph TARGET["Workload Cluster Fleet"]
+        subgraph AWS["AWS"]
+            A1["EKS Cluster A"]
+            AC1["Flux / Cluster Controller"]
+            A2["EKS Cluster B"]
+            AC2["Flux / Cluster Controller"]
+            A3["EKS Cluster C"]
+            AC3["Flux / Cluster Controller"]
+        end
+
+        subgraph GCP["GCP"]
+            G1["GKE Cluster D"]
+            GC1["Flux / Cluster Controller"]
+            G2["GKE Cluster E"]
+            GC2["Flux / Cluster Controller"]
+        end
+
+        subgraph ONPREM["On-Prem"]
+            O1["K8s Cluster F"]
+            OC1["Flux / Cluster Controller"]
+            O2["K8s Cluster G"]
+            OC2["Flux / Cluster Controller"]
+        end
+    end
+
+    U --> UI
+    UI --> API
+    API --> AUTH
+
+    AUTH --> APP
+    AUTH --> FLEET
+
+    APP --> FLEET
+    FLEET --> REG
+    FLEET --> POLICY
+
+    REG --> DB
+    POLICY --> DB
+
+    APP --> DESIRED
+    FLEET --> DESIRED
+
+    DESIRED -->|"Publish Desired State"| GIT
+
+    GIT -. "Pull / Reconcile" .-> AC1
+    GIT -. "Pull / Reconcile" .-> AC2
+    GIT -. "Pull / Reconcile" .-> AC3
+    GIT -. "Pull / Reconcile" .-> GC1
+    GIT -. "Pull / Reconcile" .-> GC2
+    GIT -. "Pull / Reconcile" .-> OC1
+    GIT -. "Pull / Reconcile" .-> OC2
+
+    AC1 -->|"Apply / Reconcile"| A1
+    AC2 -->|"Apply / Reconcile"| A2
+    AC3 -->|"Apply / Reconcile"| A3
+    GC1 -->|"Apply / Reconcile"| G1
+    GC2 -->|"Apply / Reconcile"| G2
+    OC1 -->|"Apply / Reconcile"| O1
+    OC2 -->|"Apply / Reconcile"| O2
+
+    A1 --> EVENTS
+    A2 --> EVENTS
+    A3 --> EVENTS
+    G1 --> EVENTS
+    G2 --> EVENTS
+    O1 --> EVENTS
+    O2 --> EVENTS
+
+    EVENTS --> STATUS
+    STATUS --> CACHE
+    STATUS --> DB
+
+    AUDIT --> DB
+```
+
 ## Rollout Policy (Example)
 - Canary: 1-5 clusters
 - Wave 1: 5%
@@ -189,9 +302,11 @@ sequenceDiagram
 - Wave 4: 100%
 - Stop/rollback on health gate failure
 
-## Summary
-I would choose a pull-based GitOps fleet model. The management cluster records intent and writes desired state to Git, while each workload cluster reconciles locally via Flux. This scales better than centralized push, reduces control-plane bottlenecks, improves resilience, and gives auditability. I’d add progressive rollout waves with health gates and rollback for safe deployment across multi-cloud and on-prem fleets.
+## Interview Summary (30-60 seconds)
+"I would choose a pull-based GitOps fleet model. The management cluster records intent and publishes desired state to Git, while each workload cluster reconciles locally via Flux or a similar controller. This scales better than centralized push, reduces control-plane bottlenecks, improves resilience, and gives strong auditability. I’d add progressive rollout waves with health gates and rollback for safe deployment across multi-cloud and on-prem fleets."
 
 ## Reference
 - ADR format inspiration: [ADR Templates](https://adr.github.io/adr-templates/)
-
+- Design diagram links:
+  - [Fleet Design - Version 1](https://mermaid.ai/app/projects/0acdaa6a-b219-48ae-a368-945f37358e51/diagrams/0bf4713a-8041-432f-aff7-490bf1eb78c1/version/v0.1/edit)
+  - [Fleet Design - Version 2](https://mermaid.ai/app/projects/0acdaa6a-b219-48ae-a368-945f37358e51/diagrams/c2dc3150-f341-4519-9d9e-62918aa6d64c/version/v0.1/edit)
