@@ -307,6 +307,3 @@ flowchart TB
 
 ## Reference
 - ADR format inspiration: [ADR Templates](https://adr.github.io/adr-templates/)
-- Design diagram links:
-  - [Fleet Design - Version 1](https://mermaid.ai/app/projects/0acdaa6a-b219-48ae-a368-945f37358e51/diagrams/0bf4713a-8041-432f-aff7-490bf1eb78c1/version/v0.1/edit)
-  - [Fleet Design - Version 2](https://mermaid.ai/app/projects/0acdaa6a-b219-48ae-a368-945f37358e51/diagrams/c2dc3150-f341-4519-9d9e-62918aa6d64c/version/v0.1/edit)
