@@ -88,56 +88,92 @@ flowchart LR
 flowchart TB
     U[Users / Data Scientists / API Clients]
     U --> E[Entry Layer<br/>Portal + API Gateway + Auth]
-    E --> KCP[Kubernetes Control Plane]
-    KCP --> SCH[AI Scheduling Layer<br/>Volcano + Kueue + Scheduler Plugins]
 
-    SCH --> TQ[Training Queue<br/>Gang Scheduling]
-    SCH --> IQ[Inference Queue<br/>Latency / SLO Aware]
+    subgraph CP[Control Plane]
+        KCP[Kubernetes Control Plane]
+        SCH[AI Scheduling Layer<br/>Volcano + Kueue + Scheduler Plugins]
+        TQ[Training Queue<br/>Gang Scheduling]
+        IQ[Inference Queue<br/>Latency / SLO Aware]
+        GOV[Governance Layer<br/>Namespaces + Quotas + RBAC + Policies]
+        SEC[Security Layer<br/>Secrets + Network Policy + Image Scan]
+        SCALE[Cluster Scaling<br/>Karpenter + Cluster Autoscaler + KEDA]
+    end
 
-    TQ --> TW[Training Orchestration<br/>Argo + Kubeflow + Ray + PyTorch]
-    IQ --> IW[Inference Serving<br/>vLLM / Triton + KEDA]
+    subgraph WK[Workload Clusters]
+        TW[Training Orchestration<br/>Argo + Kubeflow + Ray + PyTorch]
+        IW[Inference Serving<br/>vLLM / Triton + KEDA]
+        TGPU[Training GPU Pool<br/>Dedicated Whole GPUs]
+        IGPU[Inference GPU Pool<br/>MIG / Time Sharing]
+        NET[High-Performance Network<br/>RDMA / RoCE / NVLink]
+        DATA[AI Data Platform<br/>Object Store + Distributed FS + Registry]
+    end
 
-    TW --> TGPU[Training GPU Pool<br/>Dedicated Whole GPUs]
-    IW --> IGPU[Inference GPU Pool<br/>MIG / Time Sharing]
+    subgraph GI[GPU Infrastructure]
+        OP[NVIDIA GPU Operator]
+        PLUG[Device Plugin + Runtime]
+        MIG[MIG Manager]
+        DCGM[DCGM Exporter]
+    end
 
-    TGPU --> OP[NVIDIA GPU Operator]
-    IGPU --> OP
-    OP --> PLUG[Device Plugin + Runtime]
-    OP --> MIG[MIG Manager]
-    OP --> DCGM[DCGM Exporter]
+    subgraph OB[Cross-Cutting Observability]
+        OBS[Platform Observability<br/>Prometheus + Grafana + Logs + Traces]
+    end
 
-    TGPU --> NET[High-Performance Network<br/>RDMA / RoCE / NVLink]
-    TGPU --> DATA[AI Data Platform<br/>Object Store + Distributed FS + Registry]
+    E --> KCP
+    KCP --> SCH
+    KCP --> GOV
+    KCP --> SEC
+    KCP --> SCALE
+
+    SCH --> TQ
+    SCH --> IQ
+    TQ --> TW
+    IQ --> IW
+
+    TW --> TGPU
+    IW --> IGPU
+    TGPU --> NET
+    TGPU --> DATA
     IGPU --> DATA
 
-    KCP --> GOV[Governance Layer<br/>Namespaces + Quotas + RBAC + Policies]
-    KCP --> SEC[Security Layer<br/>Secrets + Network Policy + Image Scan]
+    TGPU --> OP
+    IGPU --> OP
+    OP --> PLUG
+    OP --> MIG
+    OP --> DCGM
 
-    DCGM --> OBS[Observability<br/>Prometheus + Grafana + Logs + Traces]
-    KCP --> SCALE[Cluster Scaling<br/>Karpenter + Cluster Autoscaler + KEDA]
     SCALE --> TGPU
     SCALE --> IGPU
+
+    KCP --> OBS
+    TW --> OBS
+    IW --> OBS
+    DCGM --> OBS
 
     %% Color coding
     classDef controlPlane fill:#E8F1FF,stroke:#2F6FEB,stroke-width:2px,color:#0B1F44;
     classDef workload fill:#EAFBF1,stroke:#1A7F37,stroke-width:2px,color:#0D2E17;
     classDef gpuInfra fill:#FFF4E5,stroke:#BC4C00,stroke-width:2px,color:#4A1D00;
+    classDef observability fill:#F3EEFF,stroke:#8250DF,stroke-width:2px,color:#2D1A57;
 
     %% Control plane components
-    class E,KCP,SCH,TQ,IQ,GOV,SEC,SCALE,OBS controlPlane;
+    class E,KCP,SCH,TQ,IQ,GOV,SEC,SCALE controlPlane;
     %% Workload cluster path
     class TW,IW,TGPU,IGPU,NET,DATA workload;
     %% GPU infrastructure components
     class OP,PLUG,MIG,DCGM gpuInfra;
+    %% Observability components
+    class OBS observability;
 ```
 
 ### Legend
 
 | Color | Layer | Meaning |
 |---|---|---|
-| 🔵 Blue | Control Plane | API entry, scheduling, governance, security, observability, and scaling controls |
+| 🔵 Blue | Control Plane | API entry, scheduling, governance, security, and scaling controls |
 | 🟢 Green | Workload Cluster Path | Training/inference execution path and data/network dependencies |
 | 🟠 Orange | GPU Infrastructure | NVIDIA GPU stack (operator, plugin/runtime, MIG, telemetry) |
+| 🟣 Purple | Cross-Cutting Observability | Metrics, logs, and traces collected across control plane, workloads, and GPUs |
 
 ### How to read this vertical design
 - **Top to bottom flow:** user request enters through platform APIs, passes scheduler decisions, and lands on training or inference GPU pools.
