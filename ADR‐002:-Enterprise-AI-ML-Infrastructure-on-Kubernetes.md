@@ -92,10 +92,10 @@ flowchart TB
     KCP --> SCH[AI Scheduling Layer<br/>Volcano + Kueue + Scheduler Plugins]
 
     SCH --> TQ[Training Queue<br/>Gang Scheduling]
-    SCH --> IQ[Inference Queue<br/>Latency/SLO Aware]
+    SCH --> IQ[Inference Queue<br/>Latency / SLO Aware]
 
     TQ --> TW[Training Orchestration<br/>Argo + Kubeflow + Ray + PyTorch]
-    IQ --> IW[Inference Serving<br/>vLLM/Triton + KEDA]
+    IQ --> IW[Inference Serving<br/>vLLM / Triton + KEDA]
 
     TW --> TGPU[Training GPU Pool<br/>Dedicated Whole GPUs]
     IW --> IGPU[Inference GPU Pool<br/>MIG / Time Sharing]
@@ -111,7 +111,7 @@ flowchart TB
     IGPU --> DATA
 
     KCP --> GOV[Governance Layer<br/>Namespaces + Quotas + RBAC + Policies]
-    KCP --> SEC[Security Layer<br/>Secrets + NetworkPolicy + Image Scan]
+    KCP --> SEC[Security Layer<br/>Secrets + Network Policy + Image Scan]
 
     DCGM --> OBS[Observability<br/>Prometheus + Grafana + Logs + Traces]
     KCP --> SCALE[Cluster Scaling<br/>Karpenter + Cluster Autoscaler + KEDA]
@@ -131,7 +131,13 @@ flowchart TB
     class OP,PLUG,MIG,DCGM gpuInfra;
 ```
 
-**Legend:** Blue = Control Plane, Green = Workload Cluster Path, Orange = GPU Infrastructure.
+### Legend
+
+| Color | Layer | Meaning |
+|---|---|---|
+| 🔵 Blue | Control Plane | API entry, scheduling, governance, security, observability, and scaling controls |
+| 🟢 Green | Workload Cluster Path | Training/inference execution path and data/network dependencies |
+| 🟠 Orange | GPU Infrastructure | NVIDIA GPU stack (operator, plugin/runtime, MIG, telemetry) |
 
 ### How to read this vertical design
 - **Top to bottom flow:** user request enters through platform APIs, passes scheduler decisions, and lands on training or inference GPU pools.
