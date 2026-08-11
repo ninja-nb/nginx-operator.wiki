@@ -117,6 +117,18 @@ flowchart TB
     KCP --> SCALE[Cluster Scaling<br/>Karpenter + Cluster Autoscaler + KEDA]
     SCALE --> TGPU
     SCALE --> IGPU
+
+    %% Color coding
+    classDef controlPlane fill:#E8F1FF,stroke:#2F6FEB,stroke-width:2px,color:#0B1F44;
+    classDef workload fill:#EAFBF1,stroke:#1A7F37,stroke-width:2px,color:#0D2E17;
+    classDef gpuInfra fill:#FFF4E5,stroke:#BC4C00,stroke-width:2px,color:#4A1D00;
+
+    %% Control plane components
+    class E,KCP,SCH,TQ,IQ,GOV,SEC,SCALE,OBS controlPlane;
+    %% Workload cluster path
+    class TW,IW,TGPU,IGPU,NET,DATA workload;
+    %% GPU infrastructure components
+    class OP,PLUG,MIG,DCGM gpuInfra;
 ```
 
 ### How to read this vertical design
