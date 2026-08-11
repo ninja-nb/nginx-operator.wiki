@@ -5,10 +5,10 @@ It is organized as ADRs so reviewers can quickly move from platform decisions to
 
 ## ADR Index (Reading Flow)
 
-1. [ADR-004: Nutanix NKP Platform Architecture](01 - ADR-004 - Nutanix NKP Design)
-2. [ADR-001: Fleet Application Deployment Platform (GitOps Pull Model)](02 - ADR-001 - Fleet Application Deployment Platform - System Design Wiki)
-3. [ADR-002: Enterprise AI/ML Infrastructure on Kubernetes](03 - ADR-002 - Enterprise AI ML Infrastructure on Kubernetes)
-4. [ADR-003: NGINX Operator Design Q&A](04 - ADR-003 - NGINX Operator Design Q&A)
+1. [ADR-004: Nutanix NKP Platform Architecture](https://github.com/ninja-nb/nginx-operator/wiki/01-ADR-004-Nutanix-NKP-Design)
+2. [ADR-001: Fleet Application Deployment Platform (GitOps Pull Model)](https://github.com/ninja-nb/nginx-operator/wiki/02-ADR-001-Fleet-Application-Deployment-Platform-System-Design-Wiki)
+3. [ADR-002: Enterprise AI/ML Infrastructure on Kubernetes](https://github.com/ninja-nb/nginx-operator/wiki/03-ADR-002-Enterprise-AI-ML-Infrastructure-on-Kubernetes)
+4. [ADR-003: NGINX Operator Design Q&A](https://github.com/ninja-nb/nginx-operator/wiki/04-ADR-003-NGINX-Operator-Design-Q&A)
 
 ## Recommended Reading Order (Interview Friendly)
 
