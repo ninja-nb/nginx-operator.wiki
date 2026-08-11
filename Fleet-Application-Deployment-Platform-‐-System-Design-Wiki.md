@@ -99,6 +99,68 @@ flowchart LR
     GIT --> CN
 ```
 
+## Fleet Diagrams (Inlined)
+
+### Fleet Diagram 1 - Topology View
+
+```mermaid
+flowchart TB
+    subgraph MGMT[Management Cluster]
+      UI[UI/API]
+      ORCH[Fleet Orchestrator]
+      INV[Cluster Inventory]
+      OBS[Observability]
+    end
+
+    GIT[(GitOps Repository)]
+    UI --> ORCH
+    ORCH --> INV
+    ORCH --> GIT
+
+    subgraph AWS[AWS Clusters]
+      A1[aws-us-east-1\nFlux Agent]
+      A2[aws-eu-west-1\nFlux Agent]
+    end
+
+    subgraph GCP[GCP Clusters]
+      G1[gcp-us-central1\nFlux Agent]
+    end
+
+    subgraph ONPREM[On-Prem Clusters]
+      P1[onprem-dc1\nFlux Agent]
+    end
+
+    GIT --> A1
+    GIT --> A2
+    GIT --> G1
+    GIT --> P1
+
+    A1 --> OBS
+    A2 --> OBS
+    G1 --> OBS
+    P1 --> OBS
+```
+
+### Fleet Diagram 2 - Progressive Rollout View
+
+```mermaid
+flowchart LR
+    R[Release Intent] --> C[Canary 1-5 clusters]
+    C --> H1{Health Gate}
+    H1 -- Pass --> W1[Wave 1 - 5%]
+    H1 -- Fail --> RB[Pause / Rollback]
+    W1 --> H2{Health Gate}
+    H2 -- Pass --> W2[Wave 2 - 20%]
+    H2 -- Fail --> RB
+    W2 --> H3{Health Gate}
+    H3 -- Pass --> W3[Wave 3 - 50%]
+    H3 -- Fail --> RB
+    W3 --> H4{Health Gate}
+    H4 -- Pass --> W4[Wave 4 - 100%]
+    H4 -- Fail --> RB
+    W4 --> DONE[Release Complete]
+```
+
 ## Deployment Flow
 
 ```mermaid
