@@ -239,3 +239,4 @@ flowchart TB
 - CAPI as declarative lifecycle API for create/scale/upgrade/repair
 - Provider-specific infrastructure adapters under a common control pattern
 - Parallel workload subsystems with consistent policy and telemetry controls
+- Companion ADRs (`ADR-001`, `ADR-002`, `ADR-003`) describe rollout, workload, and operator concerns on top of this platform baseline

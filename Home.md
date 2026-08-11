@@ -2,6 +2,7 @@
 
 This wiki is the landing page for architecture and implementation review of `nginx-operator`.
 It is organized as ADRs so reviewers can quickly move from platform decisions to actual operator code.
+The recommended reading order intentionally moves from platform architecture to workload and operator depth.
 
 ## ADR Index (Recommended Reading Order)
 
