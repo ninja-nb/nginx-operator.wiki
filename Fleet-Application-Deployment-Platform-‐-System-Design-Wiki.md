@@ -1,7 +1,7 @@
 # ADR-001: Fleet-Wide Application Deployment Model
 
 ## Status
-Accepted
+Proposed
 
 ## Context
 We need one-click deployment of an application to hundreds/thousands of Kubernetes clusters across AWS, GCP, and on-prem.  
@@ -293,6 +293,38 @@ flowchart TB
 
     AUDIT --> DB
 ```
+
+## Push Model (Alternative)
+
+Use this when you need tight central control over rollout timing and immediate fan-out decisions.
+
+```mermaid
+flowchart LR
+    U[User/Admin] --> UI[UI/API]
+    UI --> ORCH[Orchestrator]
+    ORCH --> SCHED[Scheduler]
+    SCHED --> Q[(Durable Queue)]
+    Q --> W[Worker Pool]
+
+    subgraph FLEET[Workload Clusters]
+      A[Cluster A Agent]
+      B[Cluster B Agent]
+      N[Cluster N Agent]
+    end
+
+    W -->|Push apply| A
+    W -->|Push apply| B
+    W -->|Push apply| N
+
+    A --> ST[Status Service]
+    B --> ST
+    N --> ST
+    ST --> DB[(Metadata DB)]
+```
+
+### Push Model Notes
+- Strengths: stronger central orchestration, easier maintenance-window enforcement, fast rollback trigger.
+- Trade-offs: control-plane fan-out bottleneck risk, higher queue/retry complexity, larger blast radius on control-plane failure.
 
 ## Rollout Policy (Example)
 - Canary: 1-5 clusters
