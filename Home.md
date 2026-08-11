@@ -3,22 +3,15 @@
 This wiki is the landing page for architecture and implementation review of `nginx-operator`.
 It is organized as ADRs so reviewers can quickly move from platform decisions to actual operator code.
 
-## ADR Index (Reading Flow)
+## ADR Index (Recommended Reading Order)
 
-1. [ADR-004: Nutanix NKP Platform Architecture](https://github.com/ninja-nb/nginx-operator/wiki/01-ADR-004-Nutanix-NKP-Design)
-2. [ADR-001: Fleet Application Deployment Platform (GitOps Pull Model)](https://github.com/ninja-nb/nginx-operator/wiki/02-ADR-001-Fleet-Application-Deployment-Platform-System-Design-Wiki)
-3. [ADR-002: Enterprise AI/ML Infrastructure on Kubernetes](https://github.com/ninja-nb/nginx-operator/wiki/03-ADR-002-Enterprise-AI-ML-Infrastructure-on-Kubernetes)
-4. [ADR-003: NGINX Operator Design Q&A](https://github.com/ninja-nb/nginx-operator/wiki/04-ADR-003-NGINX-Operator-Design-Q&A)
+1. [ADR-004: Nutanix NKP Platform Architecture](https://github.com/ninja-nb/nginx-operator/wiki/01%20-%20ADR-004%20-%20Nutanix%20NKP%20Design) for NKP architecture and platform understanding
+2. [ADR-001: Fleet Application Deployment Platform (GitOps Pull Model)](https://github.com/ninja-nb/nginx-operator/wiki/02%20-%20ADR-001%20-%20Fleet%20Application%20Deployment%20Platform%20-%20System%20Design%20Wiki) for fleet-wide deployment strategy and scaling model
+3. [ADR-002: Enterprise AI/ML Infrastructure on Kubernetes](https://github.com/ninja-nb/nginx-operator/wiki/03%20-%20ADR-002%20-%20Enterprise%20AI%20ML%20Infrastructure%20on%20Kubernetes) for AI/ML GPU scheduling and resource sharing trade-offs
+4. [ADR-003: NGINX Operator Design Q&A](https://github.com/ninja-nb/nginx-operator/wiki/04%20-%20ADR-003%20-%20NGINX%20Operator%20Design%20Q%26A) for operator implementation/debugging depth
 
-## Recommended Reading Order (Interview Friendly)
-
-1. **ADR-004** for NKP architecture and platform understanding
-2. **ADR-001** for fleet-wide deployment strategy and scaling model
-3. **ADR-002** for AI/ML GPU scheduling and resource sharing trade-offs
-4. **ADR-003** for operator implementation/debugging depth
 
 ## What This Demonstrates
-
 - Platform architecture thinking (management-plane-first design)
 - Kubernetes operations at scale (fleet, GitOps, policy, observability)
 - Practical operator engineering and troubleshooting
