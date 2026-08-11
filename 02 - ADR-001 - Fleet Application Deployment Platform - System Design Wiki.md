@@ -50,6 +50,14 @@ Use a **GitOps pull model**:
 - Rollout uses canary/waves with health gates, pause, and rollback.
 - Status is aggregated back to management for fleet visibility.
 
+## Relationship to ADR-004 (Cluster Lifecycle Boundary)
+
+This ADR defines **application/platform rollout** behavior after clusters exist.
+
+- **ADR-004 ownership:** cluster lifecycle (create, scale, upgrade, repair) through CAPI providers.
+- **ADR-001 ownership:** GitOps pull distribution of app/platform manifests across the fleet.
+- **Operational rule:** fleet rollout waves and health gates in this ADR apply to workload/config delivery, not to infrastructure provisioning.
+
 ## Alternatives Considered
 
 1. **Push model (management pushes to all clusters)**

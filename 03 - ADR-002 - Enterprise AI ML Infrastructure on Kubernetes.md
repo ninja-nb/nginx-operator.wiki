@@ -33,6 +33,14 @@ Adopt a dual-pool GPU architecture with policy-driven borrowing:
 - **Admission and scheduling controls** (Kueue + Volcano + scheduler plugins) enforce placement intent and gang scheduling.
 - **Priority-based preemption** allows temporary borrowing of idle training capacity by lower-priority inference/dev workloads.
 
+## Relationship to ADR-004 (Platform Dependency)
+
+This ADR assumes workload clusters are provisioned and lifecycle-managed by the management-plane/CAPI model in ADR-004.
+
+- **ADR-004 ownership:** multi-provider cluster provisioning and lifecycle readiness.
+- **ADR-002 ownership:** AI/ML workload placement, GPU isolation strategy, and workload runtime controls on top of those clusters.
+- **Readiness dependency:** AI/ML workload SLOs in this ADR are meaningful only after cluster readiness and provider infrastructure health from ADR-004 are satisfied.
+
 ## Architecture Overview
 
 ```mermaid

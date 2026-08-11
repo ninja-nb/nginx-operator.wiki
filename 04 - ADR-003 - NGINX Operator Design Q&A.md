@@ -1,11 +1,20 @@
 # ADR-003: NGINX Operator Design Q&A
 
+## Status
+Proposed
+
+## Context
+This ADR captures practical operator behavior and troubleshooting guidance using this `nginx-operator` implementation in a management-plane-first platform.
+
 This document has all questions with a short answer first, then how to verify.
 
 ### Q1: If a CR spec change takes 10+ minutes to take effect, what all should we look for?
 **Answer:** Treat this as a control-loop latency issue and debug in layers: trigger, controller, child resources, and cluster/runtime.
 
 **What to check first (in order)**
+0. **Platform pre-check (ADR-004 alignment)**
+   - Is the target workload cluster `Ready` in the management plane?
+   - Are cluster/provider conditions healthy (`Cluster`, infra CRDs, and control-plane status)?
 1. **Trigger and pickup**
    - Did `metadata.generation` increment after spec change?
    - Did controller logs show reconcile for that CR/generation?

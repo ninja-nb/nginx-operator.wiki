@@ -31,5 +31,6 @@ Use these links to review the production-facing code and behavior:
 
 1. Read `ADR-004` for NKP platform architecture context.
 2. Read `ADR-001` for fleet deployment model and rollout safety.
-3. Read `ADR-003` for operator behavior and debugging depth.
-4. Open controller code and tests to validate implementation quality.
+3. Read `ADR-002` for AI/ML workload placement and GPU governance trade-offs.
+4. Read `ADR-003` for operator behavior and debugging depth.
+5. Open controller code and tests to validate implementation quality.
