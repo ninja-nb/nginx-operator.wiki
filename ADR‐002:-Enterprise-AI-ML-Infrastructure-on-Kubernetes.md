@@ -131,6 +131,8 @@ flowchart TB
     class OP,PLUG,MIG,DCGM gpuInfra;
 ```
 
+**Legend:** Blue = Control Plane, Green = Workload Cluster Path, Orange = GPU Infrastructure.
+
 ### How to read this vertical design
 - **Top to bottom flow:** user request enters through platform APIs, passes scheduler decisions, and lands on training or inference GPU pools.
 - **Two execution paths:** training path is queue/gang-scheduling heavy; inference path is autoscaling/latency heavy.
