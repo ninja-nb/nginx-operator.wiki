@@ -270,7 +270,7 @@ flowchart LR
 - Wave 4: 100%
 - Stop/rollback on health gate failure
 
-## Interview Summary (30-60 seconds)
+## Summary
 "I would choose a pull-based GitOps fleet model. The management cluster records intent and publishes desired state to Git, while each workload cluster reconciles locally via Flux or a similar controller. This scales better than centralized push, reduces control-plane bottlenecks, improves resilience, and gives strong auditability. I’d add progressive rollout waves with health gates and rollback for safe deployment across multi-cloud and on-prem fleets."
 
 ## Reference

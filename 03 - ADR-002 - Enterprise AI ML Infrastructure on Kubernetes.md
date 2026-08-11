@@ -189,7 +189,7 @@ flowchart TB
 - **Shared GPU foundation:** both paths rely on GPU Operator components (device plugin, runtime, MIG, metrics).
 - **Cross-cutting controls:** governance, security, scaling, and observability apply to both workload types.
 
-## Interview Framing: Trade-Offs
+## Trade-Offs
 
 ### 1) Dedicated Node Pools (Safest / Highest Performance)
 **Pros**
