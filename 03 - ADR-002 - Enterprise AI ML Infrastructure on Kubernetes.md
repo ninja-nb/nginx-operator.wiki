@@ -86,169 +86,100 @@ flowchart LR
 
 ```mermaid
 flowchart TB
-    %% Users
-    A[Users / Data Scientists / Applications]
-    B[AI API Clients]
+    U[Users / Data Scientists / API Clients]
+    U --> E[Entry Layer<br/>Portal + API Gateway + Auth]
 
-    %% Entry Layer
-    A --> C[AI Platform Portal]
-    B --> D[API Gateway / Inference Gateway]
-
-    %% Platform Control Plane
-    C --> E[Kubernetes Control Plane]
-    D --> E
-
-    subgraph Kubernetes_Cluster [Kubernetes Cluster]
-        E --> F[AI Scheduler Layer]
-
-        %% Scheduling
-        subgraph Scheduling
-            F --> F1[Volcano Scheduler<br/>Gang Scheduling]
-            F --> F2[Kueue<br/>Queue Management]
-            F --> F3[Kubernetes Scheduler Plugins<br/>GPU/NUMA/Topology Aware]
-        end
-
-        %% Workload Orchestration
-        subgraph AI_Workload_Orchestration [AI Workload Orchestration]
-            G[Argo Workflows]
-            H[Kubeflow Pipelines]
-            I[Ray Cluster Operator]
-            J[PyTorch Operator]
-        end
-
-        F --> G
-        F --> H
-        F --> I
-        F --> J
-
-        %% Workload Types
-        subgraph AI_Workloads [AI Workloads]
-            K[Model Training Jobs]
-            L[Distributed Training<br/>PyTorch DDP/FSDP]
-            M[LLM Fine Tuning]
-            N[Batch Inference]
-            O[Real-time Model Serving]
-        end
-
-        G --> K
-        H --> M
-        I --> L
-        J --> L
-        D --> O
-
-        %% GPU Layer
-        subgraph GPU_Infrastructure [GPU Infrastructure]
-            P[NVIDIA GPU Operator]
-            Q[GPU Device Plugin]
-            R[NVIDIA DCGM Exporter]
-            S[MIG Manager<br/>GPU Partitioning]
-            T[NVIDIA Runtime<br/>CUDA]
-        end
-
-        K --> P
-        L --> P
-        M --> P
-        O --> P
-
-        P --> Q
-        P --> R
-        P --> S
-        P --> T
-
-        %% Compute Nodes
-        subgraph Compute_Layer [Compute Layer]
-            U1[GPU Node Pool<br/>H100/A100/L40]
-            U2[CPU Node Pool]
-            U3[Memory Optimized Nodes]
-        end
-
-        P --> U1
-        G --> U2
-        H --> U3
-
-        %% GPU Isolation
-        subgraph Resource_Isolation [Resource Isolation]
-            V1[MIG GPU Partitioning]
-            V2[GPU Time Sharing]
-            V3[Kubernetes ResourceQuota]
-            V4[Namespaces]
-            V5[RBAC Policies]
-        end
-
-        U1 --> V1
-        U1 --> V2
-        E --> V3
-        E --> V4
-        E --> V5
-
-        %% Networking
-        subgraph High_Performance_Network [High Performance Network]
-            W1[Cilium / Calico CNI]
-            W2[RDMA]
-            W3[InfiniBand / RoCE]
-            W4[GPUDirect RDMA]
-            W5[NVLink / NVSwitch]
-        end
-
-        U1 --> W1
-        U1 --> W2
-        U1 --> W3
-        U1 --> W4
-        U1 --> W5
-
-        %% Storage
-        subgraph AI_Data_Platform [AI Data Platform]
-            X1[Object Storage<br/>S3/GCS/MinIO]
-            X2[Distributed FS<br/>Lustre/CephFS]
-            X3[Local NVMe Cache]
-            X4[Model Registry]
-        end
-
-        K --> X1
-        L --> X2
-        M --> X3
-        O --> X4
-
-        %% Autoscaling
-        subgraph Scaling
-            Y1[Karpenter]
-            Y2[Cluster Autoscaler]
-            Y3[KEDA]
-        end
-
-        E --> Y1
-        E --> Y2
-        E --> Y3
-
-        %% Observability
-        subgraph Observability
-            Z1[OpenTelemetry Collector]
-            Z2[Prometheus]
-            Z3[Grafana]
-            Z4[Loki Logs]
-            Z5[Jaeger Tracing]
-        end
-
-        R --> Z2
-        E --> Z1
-        Z1 --> Z5
-        Z2 --> Z3
-        Z4 --> Z3
-
-        %% Security
-        subgraph Security
-            AA1[Admission Controller<br/>OPA Gatekeeper/Kyverno]
-            AA2[Secrets Manager]
-            AA3[Network Policies]
-            AA4[Image Security Scanner]
-        end
-
-        E --> AA1
-        E --> AA2
-        E --> AA3
-        E --> AA4
+    subgraph CP[Control Plane]
+        KCP[Kubernetes Control Plane]
+        SCH[AI Scheduling Layer<br/>Volcano + Kueue + Scheduler Plugins]
+        TQ[Training Queue<br/>Gang Scheduling]
+        IQ[Inference Queue<br/>Latency / SLO Aware]
+        GOV[Governance Layer<br/>Namespaces + Quotas + RBAC + Policies]
+        SEC[Security Layer<br/>Secrets + Network Policy + Image Scan]
+        SCALE[Cluster Scaling<br/>Karpenter + Cluster Autoscaler + KEDA]
     end
+
+    subgraph WK[Workload Clusters]
+        TW[Training Orchestration<br/>Argo + Kubeflow + Ray + PyTorch]
+        IW[Inference Serving<br/>vLLM / Triton + KEDA]
+        TGPU[Training GPU Pool<br/>Dedicated Whole GPUs]
+        IGPU[Inference GPU Pool<br/>MIG / Time Sharing]
+        NET[High-Performance Network<br/>RDMA / RoCE / NVLink]
+        DATA[AI Data Platform<br/>Object Store + Distributed FS + Registry]
+    end
+
+    subgraph GI[GPU Infrastructure]
+        OP[NVIDIA GPU Operator]
+        PLUG[Device Plugin + Runtime]
+        MIG[MIG Manager]
+        DCGM[DCGM Exporter]
+    end
+
+    subgraph OB[Cross-Cutting Observability]
+        OBS[Platform Observability<br/>Prometheus + Grafana + Logs + Traces]
+    end
+
+    E --> KCP
+    KCP --> SCH
+    KCP --> GOV
+    KCP --> SEC
+    KCP --> SCALE
+
+    SCH --> TQ
+    SCH --> IQ
+    TQ --> TW
+    IQ --> IW
+
+    TW --> TGPU
+    IW --> IGPU
+    TGPU --> NET
+    TGPU --> DATA
+    IGPU --> DATA
+
+    TGPU --> OP
+    IGPU --> OP
+    OP --> PLUG
+    OP --> MIG
+    OP --> DCGM
+
+    SCALE --> TGPU
+    SCALE --> IGPU
+
+    KCP --> OBS
+    TW --> OBS
+    IW --> OBS
+    DCGM --> OBS
+
+    %% Color coding
+    classDef controlPlane fill:#E8F1FF,stroke:#2F6FEB,stroke-width:2px,color:#0B1F44;
+    classDef workload fill:#EAFBF1,stroke:#1A7F37,stroke-width:2px,color:#0D2E17;
+    classDef gpuInfra fill:#FFF4E5,stroke:#BC4C00,stroke-width:2px,color:#4A1D00;
+    classDef observability fill:#F3EEFF,stroke:#8250DF,stroke-width:2px,color:#2D1A57;
+
+    %% Control plane components
+    class E,KCP,SCH,TQ,IQ,GOV,SEC,SCALE controlPlane;
+    %% Workload cluster path
+    class TW,IW,TGPU,IGPU,NET,DATA workload;
+    %% GPU infrastructure components
+    class OP,PLUG,MIG,DCGM gpuInfra;
+    %% Observability components
+    class OBS observability;
 ```
+
+### Legend
+
+| Color | Layer | Meaning |
+|---|---|---|
+| 🔵 Blue | Control Plane | API entry, scheduling, governance, security, and scaling controls |
+| 🟢 Green | Workload Cluster Path | Training/inference execution path and data/network dependencies |
+| 🟠 Orange | GPU Infrastructure | NVIDIA GPU stack (operator, plugin/runtime, MIG, telemetry) |
+| 🟣 Purple | Cross-Cutting Observability | Metrics, logs, and traces collected across control plane, workloads, and GPUs |
+
+### How to read this vertical design
+- **Top to bottom flow:** user request enters through platform APIs, passes scheduler decisions, and lands on training or inference GPU pools.
+- **Two execution paths:** training path is queue/gang-scheduling heavy; inference path is autoscaling/latency heavy.
+- **Shared GPU foundation:** both paths rely on GPU Operator components (device plugin, runtime, MIG, metrics).
+- **Cross-cutting controls:** governance, security, scaling, and observability apply to both workload types.
 
 ## Interview Framing: Trade-Offs
 
