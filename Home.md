@@ -6,10 +6,11 @@ The recommended reading order intentionally moves from platform architecture to 
 
 ## ADR Index (Recommended Reading Order)
 
-1. [ADR-004: Nutanix NKP Platform Architecture](https://github.com/ninja-nb/nginx-operator/wiki/01%20-%20ADR-004%20-%20Nutanix%20NKP%20Design) for NKP architecture and platform understanding
-2. [ADR-001: Fleet Application Deployment Platform (GitOps Pull Model)](https://github.com/ninja-nb/nginx-operator/wiki/02%20-%20ADR-001%20-%20Fleet%20Application%20Deployment%20Platform%20-%20System%20Design%20Wiki) for fleet-wide deployment strategy and scaling model
-3. [ADR-002: Enterprise AI/ML Infrastructure on Kubernetes](https://github.com/ninja-nb/nginx-operator/wiki/03%20-%20ADR-002%20-%20Enterprise%20AI%20ML%20Infrastructure%20on%20Kubernetes) for AI/ML GPU scheduling and resource sharing trade-offs
-4. [ADR-003: NGINX Operator Design Q&A](https://github.com/ninja-nb/nginx-operator/wiki/04%20-%20ADR-003%20-%20NGINX%20Operator%20Design%20Q%26A) for operator implementation/debugging depth
+
+1. [ADR-001: Fleet Application Deployment Platform (GitOps Pull Model)](https://github.com/ninja-nb/nginx-operator/wiki/02%20-%20ADR-001%20-%20Fleet%20Application%20Deployment%20Platform%20-%20System%20Design%20Wiki) for fleet-wide deployment strategy and scaling model
+2. [ADR-002: Enterprise AI/ML Infrastructure on Kubernetes](https://github.com/ninja-nb/nginx-operator/wiki/03%20-%20ADR-002%20-%20Enterprise%20AI%20ML%20Infrastructure%20on%20Kubernetes) for AI/ML GPU scheduling and resource sharing trade-offs
+3. [ADR-003: NGINX Operator Design Q&A](https://github.com/ninja-nb/nginx-operator/wiki/04%20-%20ADR-003%20-%20NGINX%20Operator%20Design%20Q%26A) for operator implementation/debugging depth
+4. [ADR-004: Nutanix NKP Platform Architecture Case Study](https://github.com/ninja-nb/nginx-operator/wiki/01%20-%20ADR-004%20-%20Nutanix%20NKP%20Design) for NKP architecture and platform understanding
 
 
 ## What This Demonstrates
