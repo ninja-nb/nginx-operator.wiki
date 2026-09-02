@@ -1,4 +1,4 @@
-# ADR-004: Nutanix NKP Platform Architecture
+# ADR-004: Nutanix NKP Platform Architecture design
 
 ## Status
 Proposed
